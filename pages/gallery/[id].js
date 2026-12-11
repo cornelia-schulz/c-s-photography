@@ -5,6 +5,7 @@ import Modal from '../../components/modal'
 import { search, mapImageResources } from '../../lib/cloudinary'
 import Image from 'next/image'
 import { useRouter } from 'next/router';
+import { useTranslation } from '../../lib/useTranslation'
 
 export async function getStaticProps(context) {
   const idArray = context.params?.id.split('-')
@@ -28,31 +29,33 @@ export async function getStaticProps(context) {
   }
 }
 
-export async function getStaticPaths() {
+export async function getStaticPaths({ locales }) {
+  const ids = [
+    'personal-favourites',
+    'new-zealand-south',
+    'monochrome',
+    'nightsky',
+    'new-zealand-north',
+    'australia'
+  ]
   return {
-    paths: [
-      { params: { id: 'personal-favourites' }},
-      { params: { id: 'new-zealand-south' } },
-      { params: { id: 'monochrome' }},
-      { params: { id: 'nightsky' }},
-      { params: { id: 'new-zealand-north' }},
-      { params: { id: 'australia' }}
-    ],
+    paths: ids.flatMap(id => locales.map(locale => ({ params: { id }, locale }))),
     fallback: false,
   }
 }
 
 export default function Photograph({ images, expression }) {
   const router = useRouter()
+  const t = useTranslation()
 
   const sortedImages = images.sort((a, b) => (a.landscape > b.landscape) ? -1 : 1)
 
   return (
   <>
     <Head>
-      <title>Galleries - Cornelia Schulz Photography</title>
+      <title>{t.galleries.title}</title>
     </Head>
-    <h1 className="mb-4 text-center tracking-widest">Photographs</h1>
+    <h1 className="mb-4 text-center tracking-widest">{t.galleries.photographsHeading}</h1>
     <section className="grid gap-5 md:grid-cols-3">
       {sortedImages && sortedImages.map((image, index) => (
         <div key={image.id} className="text-center">

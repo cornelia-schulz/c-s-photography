@@ -4,6 +4,7 @@ import Navbar from '../components/navbar'
 import Layout from '../components/layout'
 import Modal from '../components/modal'
 import { getFlickrPhotos, mapFlickrImageResources } from '../lib/flickr'
+import { useTranslation } from '../lib/useTranslation'
 
 export async function getStaticProps() {
   const results = await getFlickrPhotos()
@@ -19,12 +20,13 @@ export async function getStaticProps() {
 }
 
 export default function Recent({ images }) {
+  const t = useTranslation()
   return (
     <>
       <Head>
-        <title>Recent Work - Cornelia Schulz Photography</title>
+        <title>{t.recent.title}</title>
       </Head>
-      <h1 className="text-2xl tracking-widest text-center mb-4">Recent Work</h1>
+      <h1 className="text-2xl tracking-widest text-center mb-4">{t.recent.heading}</h1>
       <section className="grid gap-5 md:grid-cols-3">
         {images && images.map((image, index) => (
           <div key={image.id} className="text-center">

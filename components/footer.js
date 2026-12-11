@@ -1,6 +1,8 @@
 import Image from 'next/image'
+import { useTranslation } from '../lib/useTranslation'
 
 export default function Footer(){
+    const t = useTranslation()
     const currentYear = new Date().getFullYear()
     return (
         <footer className="my-5">
@@ -12,7 +14,7 @@ export default function Footer(){
                     <a className="mx-2 relative h-[50px] sm:h-[30px] w-[50px] sm:w-[33px]" href="https://instagram.com/corneliaschulzphotography/">
                         <Image
                             src="/images/instagram.png"
-                            alt="Visit me on Instagram"
+                            alt={t.footer.instagramAlt}
                             fill
                             sizes='20vw'
                         />
@@ -20,7 +22,7 @@ export default function Footer(){
                     <a className="mx-2 relative h-[50px] sm:h-[30px] w-[50px] sm:w-[33px]" href="https://www.flickr.com/photos/cornelia-schulz/">
                         <Image
                             src="/images/flickr.png"
-                            alt="Visit me on Flickr"
+                            alt={t.footer.flickrAlt}
                             fill
                             sizes='20vw'
                         />
@@ -28,7 +30,7 @@ export default function Footer(){
                     <a className="mx-1 relative h-[50px] sm:h-[30px] w-[50px] sm:w-[33px]" href="https://www.facebook.com/pages/Cornelia-Schulz-Photography/117213031666328?ref=hl">
                         <Image
                             src="/images/facebook.png"
-                            alt="Visit me on Facebook"
+                            alt={t.footer.facebookAlt}
                             fill
                             sizes='20vw'
                         />

@@ -4,6 +4,7 @@ import Head from 'next/head'
 import Navbar from '../components/navbar'
 import Layout from '../components/layout'
 import { search, mapImageResources } from '../lib/cloudinary'
+import { useTranslation } from '../lib/useTranslation'
 
 export async function getStaticProps() {
   const results = await search({
@@ -19,19 +20,20 @@ export async function getStaticProps() {
 }
 
 export default function Home({ images }) {
+  const t = useTranslation()
   return (
     <>
       <Head>
-        <title>Home - Cornelia Schulz Photography</title>
+        <title>{t.home.title}</title>
       </Head>
-      <h1 className="font-normal sm:leading-[88px] text-[22px] text-center tracking-widest sm:tracking-[19px]">The Photography of <span className="block text-[32px] sm:text-[42px] tracking-[17px]">Cornelia Schulz</span></h1>
+      <h1 className="font-normal sm:leading-[88px] text-[22px] text-center tracking-widest sm:tracking-[19px]">{t.home.headingPrefix} <span className="block text-[32px] sm:text-[42px] tracking-[17px]">Cornelia Schulz</span></h1>
       <section className="grid gap-5 md:grid-cols-2 md:grid-rows-2 mx-3 mt-6 pl-3">
         <div className="relative">
           <Link href="/gallery">
             <div className="relative overflow-hidden h-96">
               <Image
                   src="https://res.cloudinary.com/cornelia-schulz-photography/image/upload/v1676858529/Cornelia%20Schulz%20Photography/castle-hill.jpg"
-                  alt="Link to gallery"
+                  alt={t.home.galleryAlt}
                   className="main-image object-cover"
                   fill
                   sizes="50vw"
@@ -42,7 +44,7 @@ export default function Home({ images }) {
           </Link>
           <div className="overlay absolute inset-x-0 inset-y-1/2 h-16 bg-black/50 flex justify-center items-center sm:text-4xl text-3xl">
             <Link className="font-serif hover:text-orange" href="/gallery">
-              Photographs
+              {t.nav.photographs}
             </Link>
           </div>
         </div>
@@ -51,7 +53,7 @@ export default function Home({ images }) {
           <div className="relative overflow-hidden h-96">
             <Image
               src="https://res.cloudinary.com/cornelia-schulz-photography/image/upload/v1676858529/Cornelia%20Schulz%20Photography/riwaka.jpg"
-              alt="Link to About me page"
+              alt={t.home.aboutAlt}
               className="main-image object-cover"
               fill
               sizes="50vw"
@@ -62,7 +64,7 @@ export default function Home({ images }) {
           </Link>
           <div className="overlay absolute inset-x-0 inset-y-1/2 h-16 bg-black/50 flex justify-center items-center sm:text-4xl text-3xl">
             <Link className="font-serif hover:text-orange" href="/about">
-              About
+              {t.nav.about}
             </Link>
           </div>
         </div>
@@ -71,7 +73,7 @@ export default function Home({ images }) {
           <div className="relative overflow-hidden h-96">
               <Image
                 src="https://res.cloudinary.com/cornelia-schulz-photography/image/upload/v1676858529/Cornelia%20Schulz%20Photography/mountain-view.jpg"
-                alt="Link to Contact me page"
+                alt={t.home.contactAlt}
                 className="main-image object-cover"
                 fill
                 sizes="50vw"
@@ -82,7 +84,7 @@ export default function Home({ images }) {
           </Link>
           <div className="overlay absolute inset-x-0 inset-y-1/2 h-16 bg-black/50 flex justify-center items-center sm:text-4xl text-3xl">
             <Link className="font-serif hover:text-orange" href="/contact">
-              Contact
+              {t.nav.contact}
             </Link>
           </div>
         </div>
@@ -91,7 +93,7 @@ export default function Home({ images }) {
           <div className="relative overflow-hidden h-96">
               <Image
                 src="https://res.cloudinary.com/cornelia-schulz-photography/image/upload/v1676770737/Cornelia%20Schulz%20Photography/living-room-wall.jpg"
-                alt="Link to my page that contains more info about where to order prints."
+                alt={t.home.printsAlt}
                 className="main-image object-cover"
                 fill
                 sizes="50vw"
@@ -102,7 +104,7 @@ export default function Home({ images }) {
           </Link>
           <div className="overlay absolute inset-x-0 inset-y-1/2 h-16 bg-black/50 flex justify-center items-center sm:text-4xl text-3xl">
             <Link className="font-serif hover:text-orange" href="/prints">
-              Prints
+              {t.nav.prints}
             </Link>
           </div>
         </div>

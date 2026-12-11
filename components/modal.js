@@ -1,19 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
 import { Transition } from '@headlessui/react'
 import Image from 'next/image'
-
-export async function getStaticProps() {
-  const results = await search({
-    expression: 'folder="Cornelia Schulz Photography"'
-  })
-  const { resources } = results
-  const images = mapImageResources(resources)
-  return {
-    props: {
-      images
-    },
-  }
-}
+import { useTranslation } from '../lib/useTranslation'
 
 export default function Modal ({
   expression = '',
@@ -27,6 +15,7 @@ export default function Modal ({
   onConfirm = '',
   children
 }) {
+    const t = useTranslation()
     const [isOpen, setIsOpen] = useState(false)
     const [currentImage, setCurrentImage] = useState(images[image])
     const [currentIndex, setCurrentIndex] = useState(null)
@@ -130,7 +119,7 @@ export default function Modal ({
               <div className="flex justify-end">
                 <Image
                   src="/images/CS_photgraphy_transparent-black.png"
-                  alt="Cornelia Schulz Photography Logo"
+                  alt={t.logoAlt}
                   width={190}
                   height={80}
                 />

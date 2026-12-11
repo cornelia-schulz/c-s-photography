@@ -5,6 +5,7 @@ import Head from 'next/head'
 import Navbar from '../../components/navbar'
 import Layout from '../../components/layout'
 import { search, mapImageResources } from '../../lib/cloudinary'
+import { useTranslation } from '../../lib/useTranslation'
 
 export async function getStaticProps() {
   const results = await search({
@@ -29,12 +30,13 @@ export async function getStaticProps() {
 
 export default function Photographs({ images }) {
   const [isDynamic, setIsDynamic] = useState(true)
+  const t = useTranslation()
   return (
   <>
     <Head>
-      <title>Galleries - Cornelia Schulz Photography</title>
+      <title>{t.galleries.title}</title>
     </Head>
-    <h1 className="text-2xl tracking-widest text-center mb-6 mt-6">Collections</h1>
+    <h1 className="text-2xl tracking-widest text-center mb-6 mt-6">{t.galleries.heading}</h1>
     <section className="grid gap-5 md:grid-cols-3">
       {images && images.map((image) => (
         <div key={image.id} className="text-center">
@@ -43,7 +45,7 @@ export default function Photographs({ images }) {
               <div className="relative h-60 overflow-hidden">
                 <Image 
                   src={image.url}
-                  alt={image.title}
+                  alt={t.galleries.names[image.title.toLowerCase().replace(/ /g, '-')] ?? image.title}
                   className="main-image object-cover"
                   fill
                   sizes="(max-width: 768px) 100vw,
@@ -56,7 +58,7 @@ export default function Photographs({ images }) {
             </Link>
           </div>
           <Link href={"/gallery/"+image.title.toLowerCase().replace(/ /g, '-')}>
-            {image.title}
+            {t.galleries.names[image.title.toLowerCase().replace(/ /g, '-')] ?? image.title}
           </Link>
         </div>
       ))}
