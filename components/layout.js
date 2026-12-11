@@ -9,7 +9,7 @@ export const siteTitle = 'Cornelia Schulz Photography'
 export default function Layout({ children }) {
   const t = useTranslation()
   return (
-    <div className="flex flex-col h-screen justify-between px-5 mx-auto my-3 max-w-7xl relative">
+    <div className="flex flex-col min-h-screen justify-between px-5 mx-auto my-3 max-w-7xl relative">
       <Head>
         <link rel="icon" href="/favicon.ico" />
         <meta
