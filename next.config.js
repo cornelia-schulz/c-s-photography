@@ -6,13 +6,18 @@ const nextConfig = {
   },
   reactStrictMode: true,
   images: {
-    domains: [
-      'res.cloudinary.com',
-    ],
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**.staticflickr.com'
+        hostname: 'res.cloudinary.com',
+        pathname: '/cornelia-schulz-photography/image/upload/**',
+        search: '',
+      },
+      {
+        protocol: 'https',
+        hostname: 'farm*.staticflickr.com',
+        pathname: '/*/*_b.jpg',
+        search: '',
       },
     ],
   },
