@@ -42,7 +42,7 @@ export default function Navbar({page}) {
             alt={t.logoAlt}
             className="w-full"
             fill
-            sizes="(max-width: 768px) 100vw,
+            sizes="(max-width: 768px) 80vw,
                    (max-width: 1200px) 50vw)"
             priority
           />
