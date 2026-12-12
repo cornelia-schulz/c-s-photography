@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Transition } from '@headlessui/react'
 import Image from 'next/image'
 import { useTranslation } from '../lib/useTranslation'
@@ -8,8 +8,8 @@ export default function Modal ({
   title = '',
   content = '',
   images = [],
-  image = '',
-  buttons = '',
+  image = 0,
+  buttons = [],
   classes = '',
   onDiscard = '',
   onConfirm = '',
@@ -17,25 +17,17 @@ export default function Modal ({
 }) {
     const t = useTranslation()
     const [isOpen, setIsOpen] = useState(false)
-    const [currentImage, setCurrentImage] = useState(images[image])
-    const [currentIndex, setCurrentIndex] = useState(null)
-    const [isFirst, setIsFirst] = useState(false)
-    const [isLast, setIsLast] = useState(false)
-    const [hasButtons, setHasButtons] = useState(false)
+    const [currentIndex, setCurrentIndex] = useState(image)
 
-    useEffect(() => {
-      checkForButtons()
-      const current = images.findIndex(entry => {
-        return entry.id === currentImage.id
-      })
-      setCurrentIndex(current)
-      if(currentIndex === 0) setIsFirst(true)
-      if(currentIndex === images.length-1) setIsLast(true)
-    }, [currentIndex, isFirst, isLast, buttons])
+    const currentImage = images[currentIndex]
+    const isFirst = currentIndex === 0
+    const isLast = currentIndex === images.length - 1
+    const hasButtons = buttons.length > 0
 
     const handleChange = () => {
       setIsOpen(!isOpen)
       if (!isOpen) {
+        setCurrentIndex(image)
         document.body.classList.add('modal-open')
       } else {
         document.body.classList.remove('modal-open')
@@ -44,24 +36,14 @@ export default function Modal ({
 
     const nextImage = () => {
         if(!isLast) {
-          setCurrentImage(images[currentIndex+1])
           setCurrentIndex(currentIndex+1)
-          setIsFirst(false)
         }
     }
 
     const previousImage = () => {
         if(!isFirst) {
-          setCurrentImage(images[currentIndex-1])
           setCurrentIndex(currentIndex-1)
-          setIsLast(false)
         }
-    }
-
-    const checkForButtons = () => {
-      if(buttons.length > 0) {
-        setHasButtons(true)
-      }
     }
 
     return <>
@@ -109,7 +91,7 @@ export default function Modal ({
                 <button className={`${isFirst ? 'invisible' : 'bg-white bg-opacity-30 text-orange text-4xl ml-5 rounded-full px-4 py-1'}`} onClick={previousImage} disabled={isFirst}>&lt;</button>
                 <button className={`${isLast ? 'invisible' : 'bg-white bg-opacity-30 text-orange text-4xl mr-5 rounded-full px-4 py-1'}`} onClick={nextImage} disabled={isLast}>&gt;</button>
               </div> */}
-              {/*} using img tag rather than Image because of sizing issues */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- next/image causes sizing issues in the modal */}
                 <img 
                   src={currentImage.url}
                   alt={currentImage.title}
